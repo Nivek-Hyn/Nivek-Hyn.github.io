@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en" data-cursor="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Huynh · World</title>
+
+    <meta name="description" content="Kevin Huynh, versatile developer: software, video games, embedded systems and AI. A city to walk through, with the projects, the skills and the path.">
+    <meta name="robots" content="noindex">
+
+    <!--
+        This world runs on the engine of Bruno Simon's folio-2025
+        (https://github.com/brunosimon/folio-2025), MIT License,
+        Copyright (c) 2025 Bruno Simon. Content replaced by Kevin Huynh.
+    -->
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Nunito:wght@400;700;900&display=block" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+    
+
+    <link rel="icon" type="image/svg+xml" href="./favicons/favicon.svg" />
+    <link rel="icon" href="./favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="./favicons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/png" href="./favicons/favicon-32x32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./favicons/apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <script>
+        if(location.hash === '#kingdom') history.replaceState(history.state, '', location.pathname + location.search)
+        // The engine's own world and the first map ask for their fonts up front (style/fonts.styl), the city does not
+        if(/[?&](engine|campus)\b/.test(location.search)) document.documentElement.classList.add('is-engine')
+    </script>
+
+    <script>
+        (function(){ var q = new URLSearchParams(location.search).get('theme'), t = q
+            if(t !== 'net' && t !== 'yellow') { try { t = localStorage.getItem('kd-theme') } catch(e) {} }
+            if(t !== 'yellow') document.documentElement.classList.add('kd-theme-net') })()
+    </script>
+    <style>
+        html.kd-theme-net .kd-boot { --y: #eef0f4; background: radial-gradient(70% 55% at 50% 58%, rgba(230,234,242,.06), transparent 70%), #040406; }
+        html.kd-theme-net .kd-boot:not(.is-kn) .kd-boot-title { background-image: linear-gradient(100deg, #8a8a92, #fff 30%, #fff 62%, #8a8a92); }
+        html.kd-theme-net .kd-boot-core::before, html.kd-theme-net .kd-boot-core::after { border-color: rgba(232,236,244,.55); }
+        html.kd-theme-net .kd-boot-bar i.is-on { box-shadow: 0 0 10px rgba(232,236,244,.55); }
+        html.kd-theme-net .kd-boot-log em { color: rgba(232,236,244,.7); }
+        /* KERNOVA's picture (static/boot/kernova/scene.js), a layer of its own: it stays as the title screen once the loading screen is gone, with its styles. */
+        .kn-scene { position: fixed; inset: 0; z-index: 99999; width: 100%; height: 100%; background: #000; opacity: 0; pointer-events: none; transition: opacity .9s cubic-bezier(.22,1,.36,1); }
+        html.kn-live .kn-scene { opacity: 1; }
+        html.kn-live .kn-scene.is-title { z-index: 59; }
+        html.kn-live .kn-scene.is-gone { opacity: 0; }
+    </style>
+  <script type="module" crossorigin src="./assets/index-C9ZKzahS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CkZcshnI.css">
+<meta name="copyright" content="(c) 2025-2026 Kevin Huynh. All rights reserved.">
+</head>
+<body>
+
+    <div id="kd-boot" class="kd-boot" aria-live="polite">
+        <style>
+            .kd-boot { --y: #ffd23d; position: fixed; inset: 0; z-index: 100000; pointer-events: none; display: grid; place-items: center; background: radial-gradient(70% 55% at 50% 58%, rgba(255,210,61,.07), transparent 70%), #040405; color: #f5f5f6; font: 500 12px/1.4 "Geist Mono", ui-monospace, monospace; overflow: hidden; transition: opacity .7s cubic-bezier(.22,1,.36,1), visibility 0s .7s; }
+            .kd-boot::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); pointer-events: none; }
+            .kd-boot.is-out { opacity: 0; visibility: hidden; }
+            .kd-boot.is-out .kd-boot-core { transform: scale(1.04); filter: blur(2px); }
+            .kd-boot-core { position: relative; width: min(520px, calc(100vw - 48px)); padding: 34px 32px 28px; transition: transform .7s cubic-bezier(.22,1,.36,1), filter .7s; animation: kd-boot-in .9s cubic-bezier(.22,1,.36,1) both; }
+            .kd-boot-core::before, .kd-boot-core::after { content: ""; position: absolute; width: 18px; height: 18px; border: 1px solid rgba(255,210,61,.55); }
+            .kd-boot-core::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+            .kd-boot-core::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+            .kd-boot-kicker { font-size: 10.5px; letter-spacing: .32em; text-transform: uppercase; color: rgba(245,245,246,.5); }
+            .kd-boot-kicker b { color: var(--y); font-weight: 500; }
+            .kd-boot-title { margin: 10px 0 22px; font: 700 clamp(40px, 9vw, 64px)/1.05 "Chakra Petch", "Geist", sans-serif; letter-spacing: .04em; text-transform: uppercase; padding-bottom: .08em; background: linear-gradient(100deg, #8a8a92, #fff 30%, #ffe48a 48%, #fff 62%, #8a8a92); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: kd-boot-shine 6s linear infinite; }
+            .kd-boot-bar { display: grid; grid-template-columns: repeat(32, 1fr); gap: 3px; height: 8px; }
+            .kd-boot-bar i { background: rgba(255,255,255,.07); transition: background .25s, box-shadow .25s; }
+            .kd-boot-bar i.is-on { background: var(--y); box-shadow: 0 0 10px rgba(255,210,61,.55); }
+            .kd-boot-row { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; color: rgba(245,245,246,.7); }
+            .kd-boot-row b { color: #fff; font-weight: 500; font-variant-numeric: tabular-nums; }
+            .kd-boot-state::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 9px; background: var(--y); box-shadow: 0 0 8px var(--y); transform: rotate(45deg) translateY(-1px); animation: kd-boot-blink 1.2s ease-in-out infinite; }
+            .kd-boot-log { position: absolute; left: max(16px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); font-size: 10.5px; color: rgba(245,245,246,.32); display: grid; gap: 2px; }
+            .kd-boot-log span { animation: kd-boot-line .4s cubic-bezier(.22,1,.36,1) both; }
+            .kd-boot-log em { font-style: normal; color: rgba(255,210,61,.7); }
+            /* a light that runs under the bar on the compositor alone: it keeps moving while the page is busy building the city, so the screen never looks frozen */
+            .kd-boot-sweep { position: relative; height: 1px; margin-top: 7px; overflow: hidden; background: rgba(255,255,255,.06); }
+            .kd-boot-sweep::after { content: ""; position: absolute; top: 0; left: 0; width: 28%; height: 100%; background: linear-gradient(90deg, transparent, var(--y), transparent); will-change: transform; animation: kd-boot-sweep 1.5s cubic-bezier(.45,0,.55,1) infinite; }
+            html.kd-theme-net .kd-boot-sweep::after { background: linear-gradient(90deg, transparent, #fff, transparent); }
+            @keyframes kd-boot-sweep { from { transform: translateX(-100%); } to { transform: translateX(360%); } }
+            @keyframes kd-boot-in { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+            @keyframes kd-boot-shine { to { background-position: -220% 0; } }
+            @keyframes kd-boot-blink { 50% { opacity: .35; } }
+            @keyframes kd-boot-line { from { opacity: 0; transform: translateX(-6px); } }
+            /* who this is, while the city loads: its links open beside the page, which goes on loading */
+            .kd-boot-who { margin: -8px 0 26px; font: 400 15px/1.55 "Geist", system-ui, sans-serif; color: rgba(245,245,246,.78); }
+            .kd-boot-who p { margin: 0; color: #fff; }
+            .kd-boot-who p + p { margin-top: 2px; font-size: 14px; color: rgba(245,245,246,.62); }
+            .kd-boot-who nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+            .kd-boot-next { margin: 0 0 24px; font: 400 15px/1.55 "Geist", system-ui, sans-serif; color: rgba(245,245,246,.78); }
+            .kd-boot-next p, .kd-boot-next dl, .kd-boot-next dd { margin: 0; }
+            .kd-boot-next dl { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 4px 14px; margin-top: 14px; font-size: 14px; }
+            .kd-boot-next dt { color: #fff; font-weight: 500; }
+            .kd-boot-next.is-touch dl { grid-template-columns: auto 1fr; }
+            .kd-boot.is-kn .kd-boot-next { display: none; }
+            .kd-boot-who a, .kd-boot-enter { pointer-events: auto; }
+            /* from the moment it leaves, a tap is for the city, not for a link that is fading */
+            .kd-boot.is-leaving a, .kd-boot.is-leaving .kd-boot-enter { pointer-events: none; }
+            .kd-boot-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,.24); background: none; color: #f5f5f6; font: 500 14px/1 "Geist", system-ui, sans-serif; text-decoration: none; cursor: inherit; transition: border-color .2s, color .2s; }
+            .kd-boot-link:hover, .kd-boot-link:focus-visible { border-color: var(--y); color: #fff; }
+            .kd-boot-who a:focus-visible, .kd-boot-enter:focus-visible { outline: 2px solid var(--y); outline-offset: 2px; }
+            .kd-boot-enter { width: 100%; justify-content: center; margin-top: 16px; }
+            .kd-boot-enter[hidden] { display: none; }
+            /* the city is ready and someone is still reading: it waits for them */
+            .kd-boot.is-waiting { pointer-events: auto; }
+            .kd-boot.is-waiting .kd-boot-sweep { visibility: hidden; }
+            @media (max-width: 700px), (max-height: 640px) { .kd-boot-log { display: none; } .kd-boot-core { padding: 24px 20px 20px; } .kd-boot-link { padding: 0 13px; } }
+            /* A short phone: the bar stays in sight, the city tells the rest itself once open */
+            @media (max-width: 500px) and (max-height: 650px) { .kd-boot-next dl { display: none; } }
+            @media (max-width: 500px) and (max-height: 590px) { .kd-boot-next { display: none; } }
+            @media (max-height: 480px) { .kd-boot-core { width: min(760px, calc(100vw - 32px)); padding: 12px 18px; } .kd-boot-title { margin: 4px 0 10px; font-size: 32px; } .kd-boot-who { margin-bottom: 14px; font-size: 14px; line-height: 1.4; } .kd-boot-who nav { margin-top: 10px; } .kd-boot-next { margin-bottom: 12px; font-size: 14px; line-height: 1.4; } .kd-boot-next dl, .kd-boot-next.is-touch dl { grid-template-columns: auto 1fr auto 1fr; margin-top: 6px; } .kd-boot-enter { margin-top: 8px; } }
+            .kd-boot.is-kn .kd-boot-who { display: none; }
+            /* The city's own layout: the street over the whole screen (boot/street.js), who this is over its sky, what comes next and the bar at its foot */
+            .kd-boot-street { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+            /* a slow step forward on the compositor alone: the street is never still, even in the seconds when the page is too busy to let the worker's pictures through */
+            .kd-boot-street { transform-origin: 50% 56%; will-change: transform; animation: kd-boot-forward 9s cubic-bezier(.2,.6,.4,1) both; }
+            @keyframes kd-boot-forward { to { transform: scale(1.07); } }
+            .kd-boot.is-city { background: #040506; }
+            .kd-boot.is-city::before { background: linear-gradient(0deg, rgba(4,5,6,.96) 13%, rgba(4,5,6,.72) 21%, transparent 36%), linear-gradient(180deg, rgba(4,5,6,.88) 10%, rgba(4,5,6,.66) 28%, transparent 46%); }
+            .kd-boot.is-city .kd-boot-kicker, .kd-boot.is-city .kd-boot-log, .kd-boot.is-city .kd-boot-core::before, .kd-boot.is-city .kd-boot-core::after { display: none; }
+            .kd-boot.is-city .kd-boot-core { position: absolute; inset: 0; width: auto; display: grid; grid-template: auto auto 1fr auto auto auto auto auto / minmax(0, 470px) minmax(0, 400px); justify-content: space-between; column-gap: 40px; padding: 6.5vh max(5vw, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(5vw, env(safe-area-inset-left)); animation: none; }
+            .kd-boot.is-city.is-out .kd-boot-core { transform: none; }
+            .kd-boot.is-city .kd-boot-core > * { grid-column: 1 / -1; }
+            .kd-boot.is-city .kd-boot-title { grid-row: 1; margin: 0; font-size: clamp(38px, 7.2vw, min(104px, 14vh)); text-align: center; }
+            .kd-boot.is-city .kd-boot-who { grid-row: 2; margin: 8px 0 0; text-align: center; }
+            .kd-boot.is-city .kd-boot-who nav { justify-content: center; }
+            .kd-boot.is-city .kd-boot-link { background: rgba(5,7,8,.6); }
+            .kd-boot.is-city .kd-boot-enter { grid-row: 4; justify-self: center; width: auto; min-width: 240px; margin: 0 0 20px; border-color: rgba(255,255,255,.6); }
+            .kd-boot.is-city .kd-boot-next { grid-row: 5; margin: 0 0 14px; display: grid; grid-template-columns: subgrid; align-items: end; }
+            .kd-boot.is-city .kd-boot-next dl { margin: 0; }
+            .kd-boot.is-city .kd-boot-bar { grid-row: 6; }
+            .kd-boot.is-city .kd-boot-bar i:not(.is-on) { background: rgba(255,255,255,.13); }
+            .kd-boot.is-city .kd-boot-sweep { grid-row: 7; }
+            .kd-boot.is-city .kd-boot-row { grid-row: 8; margin-top: 9px; font: 400 13px/1.4 "Geist", system-ui, sans-serif; }
+            .kd-boot.is-city.is-out .kd-boot-core { opacity: 0; transition: opacity .3s; filter: none; }
+            @media (max-width: 860px) {
+                .kd-boot.is-city .kd-boot-core { grid-template-columns: minmax(0, 1fr); padding-inline: 20px; }
+                .kd-boot.is-city .kd-boot-next { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+                .kd-boot.is-city .kd-boot-next dl { grid-template-columns: auto 1fr; }
+            }
+            @media (max-width: 860px) and (orientation: portrait) { .kd-boot.is-city::before { background: linear-gradient(0deg, #040506 22%, transparent 44%), linear-gradient(180deg, rgba(4,5,6,.86) 18%, transparent 40%); } }
+            @media (max-height: 480px) {
+                .kd-boot.is-city .kd-boot-core { width: auto; padding-top: 14px; }
+                .kd-boot.is-city .kd-boot-next p { display: none; }
+                .kd-boot.is-city .kd-boot-next dl { grid-template-columns: auto auto auto auto; justify-content: start; grid-column: 1 / -1; }
+            }
+            /* KERNOVA (`?kernova`), world 2 as a game of its own: its own black, its name, one thin line of light that fills */
+            .kd-boot.is-kn { --y: #eef3fb; background: radial-gradient(60% 50% at 50% 46%, rgba(223,233,255,.05), transparent 70%), #000; transition: opacity 1.1s cubic-bezier(.22,1,.36,1), visibility 0s 1.1s; }
+            .kd-boot.is-kn::before, .kd-boot.is-kn .kd-boot-core::before, .kd-boot.is-kn .kd-boot-core::after, .kd-boot.is-kn .kd-boot-kicker, .kd-boot.is-kn .kd-boot-log, .kd-boot.is-kn .kd-boot-pct { display: none; }
+            .kd-boot.is-kn .kd-boot-core { width: min(560px, calc(100vw - 48px)); padding: 0; text-align: center; }
+            .kd-boot.is-kn .kd-boot-title { margin: 0 0 26px; padding-left: .32em; font-size: clamp(34px, 6vw, 58px); letter-spacing: .32em; background: linear-gradient(100deg, #6f7682, #fff 32%, #dfe9ff 48%, #fff 60%, #6f7682); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 22px rgba(223,233,255,.25)); }
+            .kd-boot.is-kn .kd-boot-bar { display: block; position: relative; height: 1px; margin: 0 auto; width: 72%; background: rgba(255,255,255,.1); }
+            .kd-boot.is-kn .kd-boot-bar i { display: none; }
+            .kd-boot.is-kn .kd-boot-bar::after { content: ""; position: absolute; left: 50%; top: 0; height: 1px; width: calc(var(--p, 0) * 100%); translate: -50% 0; background: #fff; box-shadow: 0 0 10px #dfe9ff, 0 0 26px rgba(159,196,255,.6); }
+            .kd-boot.is-kn .kd-boot-row { justify-content: center; margin-top: 16px; font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: rgba(238,243,251,.45); }
+            .kd-boot.is-kn .kd-boot-state::before { width: 4px; height: 4px; margin-right: 12px; }
+            .kd-boot.is-kn.is-out .kd-boot-core { transform: none; filter: blur(4px); }
+            /* over its picture (.kn-scene, in the head's styles): the name is drawn in it */
+            html.kn-live .kd-boot.is-kn { background: none; transition-duration: .5s; }
+            html.kn-live .kd-boot.is-kn :is(.kd-boot-bar, .kd-boot-sweep) { display: none; }
+            html.kn-live .kd-boot.is-kn .kd-boot-title { position: absolute; margin: 0; clip-path: inset(50%); }
+            html.kn-live .kd-boot.is-kn .kd-boot-core { position: absolute; left: 50%; top: var(--kn-under, 86%); translate: -50% 0; animation: none; }
+            html.kn-live .kd-boot.is-kn .kd-boot-row { margin: 0; font: 500 clamp(14px, 2vh, 20px)/1.4 "Geist", system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: #d5dce8; }
+            html.kn-live .kd-boot.is-kn .kd-boot-state::before { content: none; }
+            @media (prefers-reduced-motion: reduce) { .kd-boot *, .kd-boot { animation: none !important; transition-duration: .01s !important; } }
+        </style>
+        <canvas class="kd-boot-street" aria-hidden="true"></canvas>
+        <div class="kd-boot-core">
+            <div class="kd-boot-kicker">Portfolio · <b>The city</b></div>
+            <h1 class="kd-boot-title">Kevin Huynh</h1>
+            <div class="kd-boot-who"></div>
+            <div class="kd-boot-next"></div>
+            <div class="kd-boot-bar"></div>
+            <div class="kd-boot-sweep"></div>
+            <div class="kd-boot-row"><span class="kd-boot-state">Fetching the engine</span><b class="kd-boot-pct">0%</b></div>
+            <button type="button" class="kd-boot-link kd-boot-enter" hidden>Enter the city</button>
+        </div>
+        <div class="kd-boot-log"></div>
+        <script>function kdStreetKit(scope)
+{
+let MINT = '114,240,207'
+const PALE = '232,240,244'
+const ROBOT_Z = 2, ROBOT_TALL = 4.6, EYE = 2.4, NEAR = 0.8, STREET = 9, WIDE = 0.24
+const STOPS = [ 98, 76, 54, 34, 16 ]
+const PIECES = { body: [ 0, 0, 223, 303, 112, 176 ], head: [ 227, 0, 171, 156, 139, 52 ], arm: [ 227, 160, 65, 112, 73, 100 ], blink: [ 296, 160, 76, 35, 190, 140 ], happy: [ 296, 199, 76, 35, 190, 140 ] }
+const FIGURE = { middle: 200, feet: 474, tall: 422, elbow: [ 120.4, 193.1 ], neck: [ 214, 207 ] }
+const clamp = (value, low = 0, high = 1) => Math.max(low, Math.min(high, value))
+const mix = (a, b, t) => a + (b - a) * t
+const hash = (a, b = 0, c = 0) => { const n = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return n - Math.floor(n) }
+/** The two rows of buildings and what closes the street: the walls that can be seen, each with its windows. */
+function build()
+{
+const walls = []
+let id = 0
+const block = (side, inner, width, z, depth, height, { neon = null, band = 0, busy = 0.45, pane = 2.1, floor = 3.2, tone = 25, base = 0 } = {}) =>
+{
+id++
+const wall = (kind, from, to, at, shade) =>
+{
+const length = Math.abs(to - from), columns = Math.max(1, Math.floor((length - 1) / pane)), rows = Math.floor((height - 1.2) / floor)
+const margin = (length - columns * pane) / 2, way = Math.sign(to - from), panes = []
+for(let row = 0; row < rows; row++)
+{
+const awake = hash(id, row, kind === 'side' ? 1 : 5) < busy
+for(let column = 0; column < columns; column++)
+{
+const chance = hash(id * 7 + row, column, kind === 'side' ? 1 : 9)
+const level = awake ? (chance < 0.8 ? 0.35 + chance * 0.8 : 0) : chance < 0.1 ? 0.5 : 0
+panes.push({
+a: from + way * (margin + column * pane + 0.14), b: from + way * (margin + (column + 1) * pane - 0.14),
+low: base + 1 + row * floor, high: base + 1 + row * floor + floor * 0.6,
+level, goal: level, mint: chance < 0.03 || (chance > 0.97 && awake), chance, somebody: hash(id + row, column * 3, 4) < 0.4, up: 0,
+})
+}
+}
+walls.push({ kind, from, to, at, low: base, high: base + height, shade, panes, neon: kind === 'side' ? neon : null, band: kind === 'side' ? band : 0, floor, side, order: kind === 'side' ? (from + to) / 2 : at })
+}
+const near = z + depth / 2, far = z - depth / 2
+if(side)
+{
+wall('front', side * inner, side * (inner + width), near, tone * 1.15)
+wall('side', near, far, side * inner, tone * 0.8)
+}
+else
+wall('front', inner, inner + width, near, tone)
+}
+;[ [ - 28, 16, - 128, 58 ], [ 9, 18, - 134, 70 ], [ - 14, 22, - 160, 96 ], [ 31, 18, - 150, 52 ], [ - 54, 20, - 146, 48 ] ].forEach(([ x, width, z, height ], i) => block(0, x, width, z, 14, height, { busy: 0.5, pane: 2.6, floor: 3.8, tone: 22, band: i }))
+for(let i = 12; i >= 0; i--)
+for(const side of [ - 1, 1 ])
+{
+const z = 122 - i * 19 - (side > 0 ? 6 : 0), height = 11 + hash(i, side + 2) * 20 + Math.max(0, i - 7) * 6, inner = STREET + 0.6 + hash(i, side + 4) * 2.4
+const options = { busy: 0.36 + hash(i, side) * 0.3, neon: hash(i, side + 9) < 0.55 ? (hash(i, side + 6) < 0.35 ? PALE : MINT) : null, band: hash(i, side + 8) < 0.4 ? 3 : 0 }
+if(hash(i, side + 12) < 0.6)
+block(side, inner + 3, 9, z - 2, 8, 5 + hash(i, side + 13) * 14, { busy: 0.3, tone: 21, base: height })
+block(side, inner, 13 + hash(i, side + 7) * 7, z, 13 + hash(i, side + 3) * 3, height, options)
+}
+return walls.sort((a, b) => a.order - b.order)
+}
+function kdStreet(canvas, options)
+{
+MINT = options.accent ?? MINT
+const c = canvas.getContext('2d', { alpha: false })
+const sheet = (width, height) => typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(width, height) : Object.assign(document.createElement('canvas'), { width, height })
+const glow = sheet(4, 4), g = glow.getContext('2d'), soft = sheet(4, 4), s = soft.getContext('2d'), softer = sheet(4, 4), r = softer.getContext('2d')
+const walls = build(), still = !!options.still
+const all = walls.flatMap((wall) => wall.panes)
+let width = options.width, height = options.height, density = 1, quality = 1
+let k = 1, middle = 0, horizon = 0, end = 15, camera = { x: 0, z: 0 }
+let progress = 0, reached = 0, since = 0, distance = null, speed = 0, away = null, running = true, robot = null
+let pointer = null, sway = 0, started = null, last = 0, slow = 0, counted = 0, skip = false, turn = 0, cheer = 0, seen = 0, dirty = true
+const START = 110
+const stand = (share) => mix(mix(START, end, share), START * (end / START) ** share, 0.55)
+function size(w, h)
+{
+width = w
+height = h
+const tall = h > w
+density = Math.min(options.density || 1, 1.5, 2000 / w) * quality
+canvas.width = Math.round(w * density)
+canvas.height = Math.round(h * density)
+glow.width = Math.ceil(w / 3); glow.height = Math.ceil(h / 3)
+soft.width = Math.ceil(w / 8); soft.height = Math.ceil(h / 8)
+softer.width = Math.ceil(w / 22); softer.height = Math.ceil(h / 22)
+k = h / 2 / Math.tan((tall ? 33 : 25) * Math.PI / 180)
+middle = w / 2
+horizon = h * (tall ? 0.5 : 0.56)
+end = tall ? 12.5 : 15
+dirty = true
+}
+const X = (x, d) => middle + (x - camera.x) / d * k
+const Y = (y, d) => horizon - (y - EYE) / d * k
+const fogged = (d) => clamp((d - 26) / 165)
+const tone = (value, d) => { const f = fogged(d); return `rgb(${Math.round(mix(value, 13, f))},${Math.round(mix(value * 1.02, 18, f))},${Math.round(mix(value * 1.08, 20, f))})` }
+function trace(sheets, wall, a, b, low, high)
+{
+let xa, xb, da, db
+if(wall.kind === 'side')
+{
+da = Math.max(NEAR, camera.z - a)
+db = Math.max(NEAR, camera.z - b)
+if(da === db) return
+xa = X(wall.at, da)
+xb = X(wall.at, db)
+}
+else
+{
+da = db = camera.z - wall.at
+xa = X(a, da)
+xb = X(b, db)
+}
+const la = Y(low, da), lb = Y(low, db), ha = Y(high, da), hb = Y(high, db)
+for(const one of sheets)
+{
+one.moveTo(xa, la)
+one.lineTo(xb, lb)
+one.lineTo(xb, hb)
+one.lineTo(xa, ha)
+one.closePath()
+}
+}
+function fill(sheets, colour, wall, a, b, low, high)
+{
+for(const one of sheets) one.beginPath()
+trace(sheets, wall, a, b, low, high)
+for(const one of sheets) { one.fillStyle = colour; one.fill() }
+}
+function flat(sheets, colour, x0, x1, near, far)
+{
+const a = Math.max(NEAR, camera.z - near), b = camera.z - far
+if(b <= NEAR) return
+for(const one of sheets)
+{
+one.beginPath()
+one.moveTo(X(x0, a), Y(0, a)); one.lineTo(X(x1, a), Y(0, a)); one.lineTo(X(x1, b), Y(0, b)); one.lineTo(X(x0, b), Y(0, b))
+one.fillStyle = colour
+one.fill()
+}
+}
+function draw(wall, time)
+{
+const side = wall.kind === 'side'
+const near = side ? Math.max(NEAR, camera.z - wall.from) : camera.z - wall.at, far = side ? camera.z - wall.to : near
+if(far <= NEAR || near < NEAR) return
+const d = side ? (near + far) / 2 : near
+if(wall.side && Math.abs(X(side ? wall.at : wall.from, far) - middle) > middle + 40) return
+const top = Y(wall.high, near), foot = Y(wall.low, near)
+const paint = c.createLinearGradient(0, Math.max(top, - height), 0, foot)
+paint.addColorStop(0, tone(wall.shade * 1.25, d))
+paint.addColorStop(1, tone(wall.shade * 0.55, d))
+c.beginPath()
+trace([ c ], wall, wall.from, wall.to, wall.low, wall.high)
+c.fillStyle = paint
+c.fill()
+fill([ g ], '#000', wall, wall.from, wall.to, - wall.high, wall.high)
+const clear = 1 - fogged(d) * 0.8, pixels = k / d
+const groups = new Map(), shine = []
+for(const pane of wall.panes)
+{
+const from = side ? camera.z - pane.b : near
+if(from <= NEAR) continue
+const level = pane.level < 0.04 ? 0 : Math.ceil(pane.level * 8) / 8
+if(!level && pixels * 2 < 2.4) continue
+if(Y(pane.low, from) < 0) continue
+const key = level ? (pane.mint ? - level : level) : 0
+groups.has(key) ? groups.get(key).push(pane) : groups.set(key, [ pane ])
+if(level > 0.55) shine.push(pane)
+}
+for(const [ key, panes ] of groups)
+{
+c.beginPath()
+for(const pane of panes) trace([ c ], wall, pane.a, pane.b, pane.low, pane.high)
+c.fillStyle = key ? `rgba(${key < 0 ? MINT : PALE},${(Math.abs(key) * clear * (key < 0 ? 0.6 : 0.8)).toFixed(3)})` : tone(wall.shade * 0.45, d)
+c.fill()
+}
+if(shine.length)
+{
+g.beginPath()
+for(const pane of shine) trace([ g ], wall, pane.a, pane.b, pane.low, pane.high)
+g.fillStyle = `rgba(${PALE},${(clamp(d / 60, 0.1, 0.3) * clear).toFixed(3)})`
+g.fill()
+g.beginPath()
+for(const pane of shine) if(pane.low < 11) trace([ g ], wall, pane.a, pane.b, - pane.high - 1.6, - pane.low + 0.5)
+g.fillStyle = `rgba(${PALE},${(0.13 * clear).toFixed(3)})`
+g.fill()
+}
+for(const pane of wall.panes)
+{
+const da = side ? camera.z - pane.a : near, db = side ? camera.z - pane.b : near
+if(da < 1.6 || pane.level < 0.1) continue
+const tallness = (pane.high - pane.low) * k / db
+if(tallness < 26) continue
+const xa = X(side ? wall.at : pane.a, da), xb = X(side ? wall.at : pane.b, db)
+if(Math.max(xa, xb) < 0 || Math.min(xa, xb) > width) continue
+inside(pane, wall, time)
+}
+if(wall.band && clear > 0.3)
+for(let y = 1 + wall.floor * wall.band; y < wall.high - 1; y += wall.floor * wall.band)
+fill([ c, g ], `rgba(${MINT},${(0.85 * clear).toFixed(3)})`, wall, wall.from - 0.7, wall.to + 0.7, y - 0.6, y - 0.5)
+if(wall.neon)
+{
+const x = X(wall.at, near), w = Math.max(1, 0.2 * k / near), colour = (a) => `rgba(${wall.neon},${(a * (1 - fogged(near) * 0.7)).toFixed(3)})`
+if(camera.z - wall.from > NEAR)
+{
+c.fillStyle = colour(0.95)
+c.fillRect(x - w / 2, Y(wall.high - 0.4, near), w, (wall.high - 0.8) * k / near)
+g.fillStyle = colour(0.95)
+g.fillRect(x - w, Y(wall.high - 0.4, near), w * 2, (wall.high - 0.8) * k / near)
+g.fillStyle = colour(0.6)
+g.fillRect(x - w, Y(0, near), w * 2, 12 * k / near)
+}
+}
+}
+function inside(pane, wall, time)
+{
+const at = (u) => mix(pane.a, pane.b, u), up = (v) => mix(pane.low, pane.high, v), part = (u0, v0, u1, v1, colour) => fill([ c ], colour, wall, at(u0), at(u1), up(v0), up(v1))
+part(0, 0, 1, 0.3, 'rgba(6,9,10,.5)')
+part(0, 0.3, 1, 0.55, 'rgba(6,9,10,.28)')
+if(pane.up > 0.02) someone(pane, wall, time)
+else if(pane.chance < 0.5) part(0.12 + pane.chance * 0.4, 0, 0.4 + pane.chance * 0.4, 0.42 + pane.chance * 0.3, 'rgba(6,9,10,.62)')
+if(pane.chance > 0.62 && pane.up < 0.02) for(let i = 0; i < 5; i++) part(0, 0.93 - i * 0.09, 1, 0.97 - i * 0.09, 'rgba(6,9,10,.4)')
+part(0.485, 0, 0.515, 1, '#07090a')
+}
+function someone(pane, wall, time)
+{
+const side = wall.kind === 'side', da = side ? camera.z - pane.a : camera.z - wall.at, db = side ? camera.z - pane.b : da
+const xa = X(side ? wall.at : pane.a, da), xb = X(side ? wall.at : pane.b, db), ta = Y(pane.high, da), tb = Y(pane.high, db)
+const flip = xb < xa, w = Math.abs(xb - xa), left = Math.min(xa, xb), top = flip ? tb : ta, slope = flip ? ta - tb : tb - ta, h = Math.min(Y(pane.low, da) - ta, Y(pane.low, db) - tb)
+c.save()
+c.beginPath()
+trace([ c ], wall, pane.a, pane.b, pane.low, pane.high)
+c.clip()
+c.transform(w / 100, slope / 100, 0, h / 100, left, top)
+const rise = 1 - (1 - clamp(pane.up)) ** 3, y = 112 - rise * 78 + Math.sin(time * 2.2 + pane.chance * 20) * 1.6, x = 30 + pane.chance * 40, look = pointer ? clamp((pointer.x - left - w / 2) / 260, - 1, 1) * 4 : 0
+c.fillStyle = '#040607'
+c.beginPath()
+c.roundRect ? c.roundRect(x - 23, y - 17, 46, 38, 10) : c.rect(x - 23, y - 17, 46, 38)
+c.rect(x - 28, y - 5, 5, 14); c.rect(x + 23, y - 5, 5, 14); c.rect(x - 2, y - 25, 4, 9)
+c.rect(x - 9, y + 18, 18, 14)
+c.roundRect ? c.roundRect(x - 27, y + 27, 54, 70, 15) : c.rect(x - 27, y + 27, 54, 70)
+c.fill()
+const shut = (time * 0.8 + pane.chance * 9) % 3.4 < 0.12
+c.fillStyle = `rgba(${MINT},.95)`
+c.fillRect(x - 13 + look, y - 2 + (shut ? 3 : 0), 7, shut ? 2 : 9)
+c.fillRect(x + 6 + look, y - 2 + (shut ? 3 : 0), 7, shut ? 2 : 9)
+c.restore()
+}
+function ground(time)
+{
+const paint = c.createLinearGradient(0, horizon, 0, height)
+paint.addColorStop(0, '#0b0f10')
+paint.addColorStop(0.35, '#07090a')
+paint.addColorStop(1, '#050607')
+c.fillStyle = paint
+c.fillRect(0, horizon, width, height - horizon)
+for(let z = Math.floor(camera.z / 8) * 8; z > - 120; z -= 8) flat([ c ], 'rgba(200,225,228,.05)', - STREET, STREET, z, z - 0.06)
+for(const x of [ - STREET, STREET ]) flat([ c, g ], `rgba(${MINT},.5)`, x - 0.06, x + 0.06, camera.z, - 120)
+}
+function line(time)
+{
+flat([ c ], 'rgba(200,216,218,.3)', - WIDE, WIDE, camera.z, ROBOT_Z)
+flat([ g ], 'rgba(220,240,240,.16)', - WIDE, WIDE, camera.z, ROBOT_Z)
+if(!still)
+for(let i = 0; i < 6; i++)
+{
+const head = camera.z - ((time * 30 + i * 24) % 144)
+for(let part = 0; part < 5; part++)
+if(head + part * 1.5 > ROBOT_Z) flat([ c, g ], `rgba(255,255,255,${0.8 - part * 0.16})`, - WIDE, WIDE, head + part * 1.5 + 1.5, head + part * 1.5)
+}
+for(const z of STOPS)
+{
+const d = camera.z - z
+if(d > NEAR) flat([ c, g ], `rgba(${MINT},${clamp(1.15 - d / 120).toFixed(3)})`, - 3, 3, z, z - 0.34)
+}
+}
+function flyers(time)
+{
+if(still) return
+for(let i = 0; i < 4; i++)
+{
+const trip = (time * (0.05 + i * 0.012) + i * 0.31) % 1, d = 46 + i * 22, x = X(mix(- 46, 46, i % 2 ? trip : 1 - trip), d), y = Y(15 + i * 4 + Math.sin(time + i * 2), d), w = Math.max(1.4, 0.22 * k / d)
+const lit = (time * 1.6 + i) % 1 < 0.75
+for(const one of [ c, g ]) { one.fillStyle = `rgba(${i % 2 ? MINT : PALE},${lit ? 0.9 : 0.3})`; one.fillRect(x - w, y, w * 2, w * 0.7) }
+}
+}
+function figure(time)
+{
+const d = Math.max(NEAR, camera.z - ROBOT_Z), x = X(0, d), y = Y(0, d), tall = ROBOT_TALL * k / d, unit = tall / FIGURE.tall
+const halo = c.createRadialGradient(x, y - tall * 0.5, 0, x, y - tall * 0.5, tall * 1.25)
+halo.addColorStop(0, 'rgba(205,232,230,.5)')
+halo.addColorStop(0.4, 'rgba(130,205,188,.17)')
+halo.addColorStop(1, 'rgba(114,240,207,0)')
+c.fillStyle = halo
+c.fillRect(x - tall * 1.3, y - tall * 1.8, tall * 2.6, tall * 2.6)
+if(!robot) return
+seen = still ? 1 : Math.min(1, seen + 0.06)
+const over = pointer && Math.abs(pointer.x - x) < tall * 0.4 && pointer.y < y && pointer.y > y - tall * 1.05
+const waving = over || progress > 0.97 || time % 5 < 2.4
+cheer += ((waving && !still ? 1 : 0) - cheer) * 0.08
+const arm = Math.sin(time * 7.5) * 0.34 * cheer - 0.06, tilt = still ? 0 : Math.sin(time * 1.7) * 0.035 - cheer * 0.03, face = over || progress > 0.97 || (time % 5 > 0.4 && time % 5 < 2) ? 'happy' : time % 3.1 < 0.13 ? 'blink' : null
+const piece = (name) => { const [ sx, sy, w, h, px, py ] = PIECES[name]; c.drawImage(robot, sx, sy, w, h, px, py, w, h) }
+const around = ([ px, py ], angle, what) => { c.save(); c.translate(px, py); c.rotate(angle); c.translate(- px, - py); what(); c.restore() }
+const whole = () =>
+{
+around(FIGURE.elbow, arm, () => piece('arm'))
+piece('body')
+around(FIGURE.neck, tilt, () => { piece('head'); if(face) piece(face) })
+}
+c.save()
+c.translate(x, y)
+c.scale(unit, unit)
+c.translate(- FIGURE.middle, - FIGURE.feet)
+c.save()
+c.beginPath()
+c.rect(0, FIGURE.feet - 6, 370, 130)
+c.clip()
+c.translate(0, FIGURE.feet * 2 - 6)
+c.scale(1, - 1)
+c.globalAlpha = 0.16 * seen
+whole()
+c.restore()
+c.globalAlpha = seen
+c.fillStyle = 'rgba(2,4,4,.75)'
+c.beginPath()
+c.ellipse(FIGURE.middle, FIGURE.feet - 6, 78, 9, 0, 0, 7)
+c.fill()
+whole()
+c.restore()
+g.fillStyle = 'rgba(0,0,0,.8)'
+g.fillRect(x - tall * 0.14, y - tall * 0.62, tall * 0.28, tall * 0.6)
+g.fillRect(x - tall * 0.18, y - tall * 0.95, tall * 0.4, tall * 0.34)
+g.fillStyle = `rgba(${PALE},.9)`
+const on = (px, py, w, h) => g.fillRect(x + (px - FIGURE.middle - w / 2) * unit, y + (py - FIGURE.feet - h / 2) * unit, w * unit, h * unit)
+on(210, 255, 22, 22); on(205, 154, 16, 18); on(250, 158, 16, 18)
+}
+function wake(time)
+{
+if(!pointer) return
+const reach = Math.max(70, Math.min(width, height) * 0.13)
+for(const wall of walls)
+{
+const side = wall.kind === 'side'
+if(camera.z - (side ? wall.to : wall.at) <= NEAR) continue
+for(const pane of wall.panes)
+{
+const d = side ? camera.z - (pane.a + pane.b) / 2 : camera.z - wall.at
+if(d < NEAR || d > 90) continue
+const x = X(side ? wall.at : (pane.a + pane.b) / 2, d) - pointer.x, y = Y((pane.low + pane.high) / 2, d) - pointer.y
+if(x * x + y * y > reach * reach) continue
+pane.goal = Math.max(pane.goal, 0.95)
+pane.woken = time
+dirty = true
+}
+}
+}
+function frame(now)
+{
+if(!running) return
+if(!options.once) scope.requestAnimationFrame(frame)
+now /= 1000
+started ??= now
+const time = now - started, gap = Math.min(0.1, now - last)
+last = now
+if(gap > 0 && time > 0.6 && !still)
+{
+slow += gap
+if(++counted === 24)
+{
+if(slow / 24 > 0.042 && quality > 0.6) { quality *= 0.8; size(width, height) }
+else if(slow / 24 > 0.042) skip = true
+slow = counted = 0
+}
+}
+if(skip && ++turn % 2) return
+if(progress > reached) { reached = progress; since = time }
+const goal = still ? stand(0.62) : stand(reached + (1 - reached) * 0.12 * (1 - Math.exp(- (time - since) / 7)))
+distance ??= goal + (still ? 0 : 5)
+if(away !== null) distance = Math.max(3.2, distance - (time - away) * gap * 34)
+else if(goal < distance) distance = still ? goal : distance + (goal - distance) * (1 - Math.exp(- gap * 1.9))
+camera.z = ROBOT_Z + distance
+sway += ((pointer && !still ? (pointer.x / width - 0.5) * 1.6 : 0) - sway) * (1 - Math.exp(- gap * 3))
+camera.x = sway + (still ? 0 : Math.sin(time * 0.5) * 0.14)
+wake(time)
+if(!still && Math.random() < gap * 5) { const pane = all[Math.floor(Math.random() * all.length)]; if(!pane.woken) pane.goal = pane.goal ? 0 : 0.4 + Math.random() * 0.5 }
+for(const pane of all)
+{
+if(pane.level !== pane.goal) { pane.level = still ? pane.goal : pane.level + (pane.goal - pane.level) * (1 - Math.exp(- gap * 9)); if(Math.abs(pane.level - pane.goal) < 0.02) pane.level = pane.goal }
+if(pane.woken !== undefined && pane.somebody) pane.up = still ? 1 : Math.min(1, pane.up + gap * 2.4)
+}
+if(still && !dirty) return
+dirty = false
+c.setTransform(density, 0, 0, density, 0, 0)
+const sky = c.createLinearGradient(0, 0, 0, horizon)
+sky.addColorStop(0, '#030405')
+sky.addColorStop(0.65, '#070a0b')
+sky.addColorStop(1, '#162022')
+c.fillStyle = sky
+c.fillRect(0, 0, width, horizon + 1)
+g.setTransform(1, 0, 0, 1, 0, 0)
+g.fillStyle = '#000'
+g.fillRect(0, 0, glow.width, glow.height)
+g.setTransform(1 / 3, 0, 0, 1 / 3, 0, 0)
+ground(time)
+for(const wall of walls) draw(wall, time)
+line(time)
+flyers(time)
+figure(time)
+s.drawImage(glow, 0, 0, soft.width, soft.height)
+r.drawImage(soft, 0, 0, softer.width, softer.height)
+c.setTransform(1, 0, 0, 1, 0, 0)
+c.globalCompositeOperation = 'lighter'
+c.imageSmoothingQuality = 'high'
+c.globalAlpha = 0.6
+c.drawImage(soft, 0, 0, canvas.width, canvas.height)
+c.globalAlpha = 0.7
+c.drawImage(softer, 0, 0, canvas.width, canvas.height)
+c.globalAlpha = 1
+c.globalCompositeOperation = 'source-over'
+}
+size(width, height)
+fetch(options.robot).then((answer) => answer.blob()).then((blob) => createImageBitmap(blob)).then((image) =>
+{
+robot = image
+dirty = true
+if(options.once) { seen = 1; frame(0) }
+}).catch(() => {})
+frame(performance.now())
+return (message) =>
+{
+if(message.progress !== undefined) { progress = message.progress; if(still) dirty = true }
+if(message.pointer !== undefined) { pointer = message.pointer; if(still) dirty = true }
+if(message.size) size(...message.size)
+if(message.leave && !still) away = last - started
+if(message.stop) running = false
+}
+}
+if(typeof document === 'undefined')
+{
+let tell = null
+scope.onmessage = ({ data }) => { data.canvas ? tell = kdStreet(data.canvas, data) : tell?.(data) }
+}
+else
+return kdStreet
+}
+</script>
+        <script>
+            (function()
+            {
+                var root = document.getElementById('kd-boot')
+                // Only the city has this screen; the engine's own world (?engine) keeps its circle
+                if(new URLSearchParams(location.search).has('engine')) { root.remove(); return }
+                // The portfolio's language (shared/i18n.js decides it the same way: address, then the visitor's choice, then the browser)
+                // KERNOVA (`?kernova`) has its own black and name, and keeps this screen up until its title screen says it is ready
+                var KN = /[?&](kernova|game=kernova)\b/.test(location.search)
+                if(KN) { root.classList.add('is-kn'); root.querySelector('.kd-boot-title').textContent = 'KERNOVA'; root.querySelector('.kd-boot-state').textContent = 'Starting' }
+                else root.classList.add('is-city')
+                var lang = 'en'
+                try { var q = new URLSearchParams(location.search).get('lang'), k = localStorage.getItem('kd-lang'), n = ''
+                    // the first of the browser's languages that the portfolio speaks (de, then fr: French), as shared/i18n.js does
+                    for(var list = (navigator.languages && navigator.languages.length ? navigator.languages : [ navigator.language ]), j = 0; j < list.length && !n; j++) if(/^(fr|en)\b/i.test(list[j] || '')) n = list[j]
+                    lang = q === 'fr' || q === 'en' ? q : k === 'fr' || k === 'en' ? k : /^fr/i.test(n) ? 'fr' : 'en' } catch(e) {}
+                var FR = { 'The city': 'La ville', 'Enter the city': 'Entrer dans la ville', 'See the projects without playing': 'Voir les projets sans jouer', 'CV (PDF)': 'CV (PDF)',
+                    'You are about to enter a city of robots. A line on the ground leads, in five stops, to my projects, my skills and my path.': 'Vous allez entrer dans une ville de robots. Une ligne au sol mène, en cinq étapes, à mes projets, mes compétences et mon parcours.',
+                    'or arrows': 'ou flèches', 'Space': 'Espace', 'Shift': 'Maj', 'Move': 'Se déplacer', 'Jump': 'Sauter', 'Dash': 'Foncer', 'Open, talk': 'Ouvrir, parler', 'Left thumb': 'Pouce gauche', 'Buttons on the right': 'Boutons à droite', 'Jump, dash, tools': 'Sauter, foncer, outils',
+                    'Fetching the engine': 'Chargement du moteur', 'Starting the renderer': 'Démarrage du rendu', 'Loading models': 'Chargement des modèles', 'Building the city': 'Construction de la ville', 'Waking the unit': 'Réveil de l’unité', 'Ready': 'Prêt' }
+                function tr(text) { return lang === 'fr' && FR[text] ? FR[text] : text }
+                if(lang === 'fr' && !KN) { root.querySelector('.kd-boot-kicker b').textContent = tr('The city'); root.querySelector('.kd-boot-state').textContent = tr('Fetching the engine') }
+                // Who this is: written in by the build from the site's content (vite.config.js)
+                var ALL = {"en":{"role":"Versatile developer · Marseille, France","fields":"Software · Video games · Embedded · AI","cv":"CV-Kevin-Huynh.pdf"},"fr":{"role":"Développeur polyvalent · Marseille, France","fields":"Logiciel · Jeu vidéo · Embarqué · IA","cv":"CV-Kevin-Huynh.pdf"}}, who = !KN && ALL && ALL[lang], people = root.querySelector('.kd-boot-who'), enter = root.querySelector('.kd-boot-enter')
+                enter.textContent = tr('Enter the city')
+                function add(parent, tag, text, href, name)
+                {
+                    var el = document.createElement(tag)
+                    if(text) el.textContent = text
+                    if(name) el.className = name
+                    if(href) { el.href = href; if(!/^mailto:/.test(href)) { el.target = '_blank'; el.rel = 'noopener' } }
+                    return parent.appendChild(el)
+                }
+                if(who)
+                {
+                    add(people, 'p', who.role)
+                    add(people, 'p', who.fields)
+                    var site = 'index.html?lang=' + lang, links = add(people, 'nav')
+                    add(links, 'a', tr('See the projects without playing'), site + '#works', 'kd-boot-link')
+                    if(who.cv) add(links, 'a', tr('CV (PDF)'), who.cv, 'kd-boot-link')
+                    next()
+                }
+                // What comes after the bar, and how to move in it
+                function next()
+                {
+                    var box = root.querySelector('.kd-boot-next'), touch = matchMedia('(pointer: coarse)').matches, moved = false
+                    add(box, 'p', tr('You are about to enter a city of robots. A line on the ground leads, in five stops, to my projects, my skills and my path.'))
+                    // Keys the visitor has changed (Settings > Controls): theirs are not named here, so none is named wrong
+                    try { moved = Object.keys(JSON.parse(localStorage.getItem('kd-bindings') || '{}')).length > 0 } catch(e) {}
+                    if(moved && !touch) return
+                    var list = add(box, 'dl')
+                    function control(key, does) { var dt = add(list, 'dt', key); add(list, 'dd', tr(does)); return dt }
+                    if(touch)
+                    {
+                        box.classList.add('is-touch')
+                        control(tr('Left thumb'), 'Move')
+                        control(tr('Buttons on the right'), 'Jump, dash, tools')
+                        return
+                    }
+                    // The four keys as this keyboard prints them, as the game does (KingdomUI.js): by the language, until the browser tells
+                    var or = ' ' + tr('or arrows'), move = control((lang === 'fr' ? 'ZQSD' : 'WASD') + or, 'Move')
+                    control(tr('Space'), 'Jump')
+                    control('E', 'Open, talk')
+                    control(tr('Shift'), 'Dash')
+                    if(navigator.keyboard && navigator.keyboard.getLayoutMap) navigator.keyboard.getLayoutMap().then(function(map)
+                    {
+                        var keys = [ 'KeyW', 'KeyA', 'KeyS', 'KeyD' ].map(function(code) { return map.get(code) || '' }).join('').toUpperCase()
+                        if(/^[A-Z]{4}$/.test(keys)) move.textContent = keys + or
+                    }).catch(function() {})
+                }
+                // The street behind it all, in a worker so that it keeps moving while the page builds the city. A browser that
+                // cannot hand a canvas over runs it here; one that cannot run it at all keeps the black and the words
+                var street = null, sheet = root.querySelector('.kd-boot-street'), worker = null
+                function tell(message) { if(street) street(message) }
+                // KERNOVA's picture (static/boot/kernova/scene.js) goes on after this screen: the title screen takes it over
+                // (KernovaTitle.js) by `__boot.scene`. Where it cannot be drawn, the black and the words of before stay
+                var scene = null
+                if(KN)
+                {
+                    sheet.remove()
+                    if(!/[?&]title=old\b/.test(location.search)) try { scene = picture() } catch(e) {}
+                }
+                else
+                {
+                    var options = { width: innerWidth, height: innerHeight, density: devicePixelRatio || 1, robot: new URL('boot/robot.webp', location.href).href,
+                        still: matchMedia('(prefers-reduced-motion: reduce)').matches, accent: document.documentElement.classList.contains('kd-theme-net') ? null : '255,210,61' }
+                    var begin = kdStreetKit(window), first = sheet.cloneNode()
+                    try
+                    {
+                        begin(first, Object.assign({}, options, { once: true, density: 1 }))
+                        sheet.before(first)
+                        var hand = sheet.transferControlToOffscreen()
+                        worker = new Worker(URL.createObjectURL(new Blob([ kdStreetKit.toString() + ';kdStreetKit(self)' ], { type: 'text/javascript' })))
+                        worker.postMessage(Object.assign({ canvas: hand }, options), [ hand ])
+                        street = function(message) { worker.postMessage(message) }
+                    }
+                    catch(e)
+                    {
+                        // (a canvas once handed over cannot be drawn on from here)
+                        sheet.replaceWith(sheet = sheet.cloneNode())
+                        try { street = begin(sheet, options) } catch(e) {}
+                    }
+                    addEventListener('pointermove', point, { passive: true })
+                    addEventListener('pointerdown', point, { passive: true })
+                    addEventListener('resize', resize)
+                }
+                function picture()
+                {
+                    var html = document.documentElement, base = new URL('boot/kernova/', location.href).href, sheet = document.createElement('canvas'), worker = null, send = null, early = [], hand = null
+                    var one = { alive: true, live: false, sheet: sheet, tell: function(message) { if(send) send(message); else early.push(message) }, layout: layout, stop: stop, lost: null }
+                    var options = { base: base, width: innerWidth, height: innerHeight, density: devicePixelRatio || 1, still: matchMedia('(prefers-reduced-motion: reduce)').matches }
+                    sheet.className = 'kn-scene'
+                    sheet.setAttribute('aria-hidden', 'true')
+                    root.before(sheet)
+                    function open(how) { send = how; early.splice(0).forEach(send) }
+                    function said(word)
+                    {
+                        if(!one.alive) return
+                        if(word === 'drawn') { one.live = true; html.classList.add('kn-live') }
+                        else if(word === 'failed') { stop(); if(one.lost) one.lost() }
+                    }
+                    function stop()
+                    {
+                        if(!one.alive) return
+                        one.alive = one.live = false
+                        one.tell({ stop: true })
+                        if(worker) worker.terminate()
+                        removeEventListener('resize', layout)
+                        html.classList.remove('kn-live')
+                        sheet.remove()
+                    }
+                    // The name's place in the picture, which the words under it follow (KernovaPicture.css)
+                    function layout()
+                    {
+                        var w = innerWidth, h = innerHeight, tall = w / h < 0.8, wide, top
+                        if(tall)
+                        {
+                            var k = Math.max(w / 800, h / 1740), middle = Math.max(h / k / 2 - 300, Math.min(1440 - h / k / 2, 560))
+                            wide = Math.min(w * 0.88, 620)
+                            top = Math.min(h / 2 + (745 - middle) * k, h - wide * 0.147 - 250)
+                        }
+                        else { wide = Math.min(h * 0.796, w * 0.62); top = h * 0.696 }
+                        var high = wide * 124 / 844
+                        html.style.setProperty('--kn-under', Math.round(tall ? top + high + 30 : h * 0.861) + 'px')
+                        one.tell({ size: [ w, h ], words: [ (w - wide) / 2, top, wide, high ] })
+                    }
+                    layout()
+                    addEventListener('resize', layout)
+                    if(sheet.transferControlToOffscreen && window.Worker)
+                    {
+                        worker = new Worker(base + 'scene.js')
+                        worker.onmessage = function(event) { said(event.data) }
+                        worker.onerror = function() { said('failed') }
+                        hand = sheet.transferControlToOffscreen()
+                        worker.postMessage(Object.assign({ canvas: hand }, options), [ hand ])
+                        open(function(message) { worker.postMessage(message) })
+                    }
+                    else
+                    {
+                        var script = document.createElement('script')
+                        script.src = base + 'scene.js'
+                        script.onload = function() { open(window.kdKernova(sheet, options, said)) }
+                        script.onerror = function() { said('failed') }
+                        document.head.append(script)
+                    }
+                    return one
+                }
+                function point(event) { tell({ pointer: { x: event.clientX, y: event.clientY } }) }
+                function resize() { tell({ size: [ innerWidth, innerHeight ] }) }
+                function close()
+                {
+                    removeEventListener('pointermove', point)
+                    removeEventListener('pointerdown', point)
+                    removeEventListener('resize', resize)
+                    tell({ stop: true })
+                    if(worker) worker.terminate()
+                    street = null
+                }
+
+                // A visitor on one of the links is not taken away from it: the city opens when they leave it, or ask to enter
+                function reading() { return !!who && people.matches(':hover, :focus-within') }
+
+                // The first files, by weight: the bar follows what has arrived, and between two arrivals what the line has
+                // carried so far (never past what is known to be complete, plus what is on its way)
+                var WEIGHTS = {"assets/rapier_wasm3d_bg-0Vyjx73g.wasm":627433,"assets/index-CkZcshnI.css":44023,"assets/index-C9ZKzahS.js":1192710,"assets/rapier-BCmPsO3o.js":40410,"kingdom/heroes/animations.glb":103009,"kingdom/heroes/animations-melee.glb":79442}, FILES = 0.7, total = 0, arrived = {}
+                for(var name in WEIGHTS || {}) total += WEIGHTS[name]
+                function files()
+                {
+                    if(!total) return 0
+                    performance.getEntriesByType('resource').forEach(function(one)
+                    {
+                        if(one.responseEnd) for(var name in WEIGHTS) if(!arrived[name] && one.name.split('?')[0].slice(- name.length) === name) arrived[name] = one.responseEnd
+                    })
+                    var got = 0, last = 0, largest = 0, guess = 0
+                    for(var name in arrived) { got += WEIGHTS[name]; last = Math.max(last, arrived[name]); largest = Math.max(largest, WEIGHTS[name]) }
+                    if(got >= total) return FILES
+                    if(!last) return 0
+                    // They share the line: each file still on its way had carried about as much as the largest one that is in
+                    for(var name in WEIGHTS) guess += arrived[name] ? WEIGHTS[name] : Math.min(WEIGHTS[name] * 0.98, largest)
+                    guess += guess / last * (performance.now() - last)
+                    return FILES * Math.min(guess, total * 0.98) / total
+                }
+
+                var bar = root.querySelector('.kd-boot-bar'), state = root.querySelector('.kd-boot-state'), pct = root.querySelector('.kd-boot-pct'), log = root.querySelector('.kd-boot-log')
+                for(var i = 0; i < 32; i++) bar.appendChild(document.createElement('i'))
+                var cells = bar.children, shown = 0, target = 0.02, counted = 0, was = performance.now(), lastText = '', ended = false, told = 0
+                function line(text)
+                {
+                    var span = document.createElement('span')
+                    span.innerHTML = '<em>[ ok ]</em> ' + text
+                    log.appendChild(span)
+                    while(log.children.length > 5) log.removeChild(log.firstChild)
+                }
+                function tick()
+                {
+                    if(ended && shown >= 0.999)
+                    {
+                        // Full: the screen opens onto the start view, unless its links are being used
+                        if(reading()) { wait(); return }
+                        leave()
+                        return
+                    }
+                    if(target < FILES && performance.now() - counted > 250) { counted = performance.now(); target = Math.max(target, files()) }
+                    // (once everything is ready the bar closes fast: the visitor has waited enough)
+                    // (by the clock, not by the frame: a slow machine draws few of them while it builds the city)
+                    var now = performance.now()
+                    shown += (target - shown) * (1 - Math.exp(- (now - was) / (ended ? 40 : 160)))
+                    was = now
+                    if(target - shown < 0.004) shown = target
+                    var lit = Math.round(shown * 32)
+                    for(var i = 0; i < 32; i++) cells[i].classList.toggle('is-on', i < lit)
+                    pct.textContent = Math.round(shown * 100) + '%'
+                    if(Math.abs(shown - told) > 0.002) { told = shown; tell({ progress: shown }); if(scene) scene.tell({ load: shown }) }
+                    bar.style.setProperty('--p', shown.toFixed(4))
+                    requestAnimationFrame(tick)
+                }
+                function leave()
+                {
+                    if(root.classList.contains('is-leaving')) return
+                    root.classList.remove('is-waiting')
+                    root.classList.add('is-leaving')
+                    removeEventListener('keydown', key)
+                    tell({ leave: true })
+                    if(scene && scene.alive)
+                    {
+                        scene.tell({ start: true })
+                        // a place of the game opens (?game=kernova): the picture goes; else it is the title's from here
+                        if(/[?&]game=kernova\b/.test(location.search)) { scene.sheet.classList.add('is-gone'); setTimeout(scene.stop, 1000) }
+                        else scene.sheet.classList.add('is-title')
+                    }
+                    setTimeout(function() { root.classList.add('is-out'); setTimeout(function() { close(); root.remove() }, 800) }, 160)
+                }
+                // Ready, and someone is on a link: a button to enter when they want
+                function wait()
+                {
+                    root.classList.add('is-waiting')
+                    enter.hidden = false
+                    enter.addEventListener('click', leave)
+                    addEventListener('keydown', key)
+                }
+                // The keys that move between the links and open them stay theirs; any other enters
+                function key(event) { if(!/^(Tab|Shift|Enter| |Control|Alt|Meta)$/.test(event.key)) leave() }
+                requestAnimationFrame(tick)
+                window.__boot = {
+                    scene: scene,
+                    progress: function(value, text)
+                    {
+                        target = Math.max(target, Math.min(1, value))
+                        if(text && text !== lastText) { if(lastText) line(tr(lastText).toLowerCase()); lastText = text; state.textContent = KN ? text : tr(text) }
+                    },
+                    done: function(who)
+                    {
+                        if(ended) return
+                        // the engine is up, the island is not yet: KernovaTitle or KernovaPlay ends it (done('kernova'))
+                        if(KN && who !== 'kernova') { window.__boot.progress(0.9, /game=kernova/.test(location.search) ? 'Opening the doors' : 'Raising the island'); return }
+                        ended = true
+                        window.__boot.progress(1, 'Ready')
+                    }
+                }
+            })()
+        </script>
+    </div>
+
+    <div class="js-fonts-loader fonts-loader">
+        <div class="font nunito" data-font="400 20px Nunito"> </div>
+        <div class="font amatic-sc" data-font="700 20px 'Amatic SC'"> </div>
+        <div class="font pally" data-font="500 20px Pally-Medium"> </div>
+    </div>
+    
+    <div class="game">
+
+        <canvas class="js-canvas"></canvas>
+
+        <div class="js-touch-buttons touch-buttons">
+            <div class="js-overlay overlay"></div>
+            <div class="list">
+                <button data-name="interact" class="js-button interact">Interact</button>
+                <button data-name="unstuck" class="js-button unstuck">Unstuck</button>
+                <button data-name="previous" class="js-button previous"></button>
+                <button data-name="next" class="js-button next"></button>
+                <button data-name="open" class="js-button open"></button>
+                <button data-name="close" class="js-button close"></button>
+            </div>
+        </div>
+
+        <button class="js-menu-trigger menu-trigger">
+            <div class="button-inner">
+                <div class="icon-container">
+                    <div class="icon">
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                    </div>
+                </div>
+            </div>
+        </button>
+
+        <button class="js-map-trigger map-trigger">
+            <div class="button-inner">
+                <div class="icon-container">
+                    <img class="map-icon" src="ui/map.svg" loading="lazy">
+                </div>
+            </div>
+        </button>
+
+        <div class="js-menu menu">
+
+            <div class="inner">
+
+                <button class="js-close close">
+                    <div class="button-inner">
+                        <div class="icon-container">
+                            <img class="icon is-default" src="ui/close.svg" loading="lazy">
+                            <span class="icon is-xbox">A</span>
+                        </div>
+                    </div>
+                </button>
+
+                <div class="js-navigation navigation">
+
+                    <button class="js-navigation-item item" data-name="home">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/home.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="js-navigation-item item" data-name="options">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/gear.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="js-navigation-item item" data-name="controls">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/controls/gamepad.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="js-navigation-item item" data-name="achievements">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/medal.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="js-navigation-item item" data-name="circuit">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/wheel.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="js-navigation-item item" data-name="behindTheScene">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/question.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="container">
+
+                    <div class="previews js-previews">
+
+                        <div class="js-preview preview home-preview">
+                            <img class="background" src="ui/previews/home.webp" loading="lazy" draggable="false">
+                        </div>
+
+                        <div class="js-preview preview options-preview">
+                            <img class="background" src="ui/previews/options.webp" loading="lazy" draggable="false">
+                        </div>
+
+                        <div class="js-preview preview controls-preview">
+                            <img class="background" src="ui/previews/controls.webp" loading="lazy" draggable="false">
+                        </div>
+
+                        <div class="js-preview preview achievements-preview">
+                            <img class="background" src="ui/previews/achievements.webp" loading="lazy" draggable="false">
+                        </div>
+
+                        <div class="js-preview preview circuit-preview">
+                            <img class="background" src="ui/previews/circuit.webp" loading="lazy" draggable="false">
+                        </div>
+
+                        <div class="js-preview preview behindTheScene-preview">
+                            <img class="background" src="ui/previews/behindTheScene.webp" loading="lazy" draggable="false">
+                        </div>
+
+                    </div>
+
+                    <div class="contents js-contents">
+                        <div class="js-content content home-content">
+                            <div class="content-inner">
+                                <div class="title">Kevin's World</div>
+                                <p class="text">Welcome!</p>
+                                <p class="text">I'm <strong>Kevin Huynh</strong>, a <strong>versatile developer</strong> in my 3rd year at Epitech Marseille. I like C, C++, systems and games.</p>
+                                <p class="text">I'm looking for a 4 to 6 month internship starting <strong>March 29, 2027</strong>, in software, game development or embedded.</p>
+                                <p class="text">Drive around to find my projects, my path and how to reach me.</p>
+                                <p class="text">Prefer reading? <a href="./" class="js-back-to-book">Back to the grimoire</a>.</p>
+                            </div>
+                        </div>
+
+                        <div class="js-content content options-content">
+                            <div class="content-inner">
+                                <div class="title">Options</div>
+                                <table class="options">
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                Audio 
+                                            </td>
+                                            <td>
+                                                <button class="js-audio-toggle audio-toggle button is-small has-tooltip">
+                                                    <div class="tooltip">Toggles sound</div>
+                                                    <img class="icon icon-audio audio-on" src="ui/audio/audioOn.svg" loading="lazy">
+                                                    <img class="icon icon-audio audio-off" src="ui/audio/audioOff.svg" loading="lazy">
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Quality 
+                                            </td>
+                                            <td>
+                                                <button class="js-quality-toggle quality-toggle button is-small has-tooltip">
+                                                    <div class="tooltip">Auto follows what this machine can draw</div>
+                                                    <span>Low</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                I'm stuck!
+                                            </td>
+                                            <td>
+                                                <button class="js-respawn button is-small has-tooltip">
+                                                    <div class="tooltip">Teleports you to the closest respawn</div>
+                                                    Respawn
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Reset
+                                            </td>
+                                            <td>
+                                                <button class="js-reset button is-small has-tooltip">
+                                                    <div class="tooltip">Resets every object</div>
+                                                    Reset
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Renderer
+                                            </td>
+                                            <td>
+                                                <button class="js-renderer button is-small is-disabled is-success has-tooltip">
+                                                    <div class="js-tooltip tooltip">Best for performance</div>
+                                                    <span>WebGPU</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Server
+                                            </td>
+                                            <td>
+                                                <button class="js-server button is-small is-disabled has-tooltip">
+                                                    <div class="js-tooltip tooltip"></div>
+                                                    <span>Pending</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="js-content content controls-content">
+                            <div class="content-inner">
+                                <div class="js-tabs tabs">
+                                    <div class="js-tabs-navigation tabs-navigation">
+                                        <button class="js-tabs-navigation-item tab" data-tabs-name="mouse-keyboard">
+                                            <div class="active-background"></div>
+                                            <span class="icon-container">
+                                                <span class="icon icon-mouse-keyboard"></span>
+                                            </span>
+                                            <span class="label">Mouse Keyboard</span>
+                                        </button>
+                                        <button class="js-tabs-navigation-item tab" data-tabs-name="touch">
+                                            <div class="active-background"></div>
+                                            <span class="icon-container">
+                                                <span class="icon icon-touch"></span>
+                                            </span>
+                                            <span class="label">Mobile Tablet</span>
+                                        </button>
+                                        <button class="js-tabs-navigation-item tab" data-tabs-name="gamepad">
+                                            <div class="active-background"></div>
+                                            <span class="icon-container">
+                                                <span class="icon icon-gamepad"></span>
+                                            </span>
+                                            <span class="label">Gamepad</span>
+                                        </button>
+                                    </div>
+                                    <div class="js-tabs-content text text-small tabs-content">
+
+                                        <div class="js-tabs-content-item tabs-content-item mouse-keyboard" data-tabs-name="mouse-keyboard" data-tabs-default>
+                                            <div class="js-tabs-content-inner list">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><span class="key">WASD</span> or <span class="key">ARROWS</span></td>
+                                                            <td>Move around</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">SHIFT</span></td>
+                                                            <td>Boost</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">CTRL LEFT</span> or <span class="key">B</span></td>
+                                                            <td>Brake</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">SPACE</span></td>
+                                                            <td>Jump</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">ENTER</span></td>
+                                                            <td>Interact</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">M</span></td>
+                                                            <td>Map</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">L</span></td>
+                                                            <td>Mute</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">R</span></td>
+                                                            <td>Respawn</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">NUM KEYS</span>/<span class="key">NUM PAD</span></td>
+                                                            <td>Activate hydraulics</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">LEFT CLICK (DRAG)</span></td>
+                                                            <td>Move camera</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">H</span></td>
+                                                            <td>Honk</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+                                        <div class="js-tabs-content-item tabs-content-item touch" data-tabs-name="touch">
+                                            <div class="js-tabs-content-inner list">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><span class="key">One finger</span></td>
+                                                            <td>Move the car</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Two fingers</span></td>
+                                                            <td>Move camera / zoom</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Tap (on the car)</span></td>
+                                                            <td>Jump</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+                                        <div class="js-tabs-content-item tabs-content-item gamepad" data-tabs-name="gamepad">
+                                            <div class="js-tabs-content-inner list">
+                                            
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">B</span>
+                                                                <span class="is-gamepad-button is-playstation is-icon circle"></span>
+                                                            </td>
+                                                            <td>Boost</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">Y</span>
+                                                                <span class="is-gamepad-button is-playstation is-icon triangle"></span>
+                                                            </td>
+                                                            <td>Jump</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">X</span>
+                                                                <span class="is-gamepad-button is-playstation is-icon square"></span>
+                                                            </td>
+                                                            <td>Brake</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">A</span>
+                                                                <span class="is-gamepad-button is-playstation is-icon cross"></span>
+                                                            </td>
+                                                            <td>Interact / Exit</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">LT</span>
+                                                                <span class="is-gamepad-button is-playstation key">L2</span>
+                                                            </td>
+                                                            <td>Accelerate</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">RT</span>
+                                                                <span class="is-gamepad-button is-playstation key">R2</span>
+                                                            </td>
+                                                            <td>Backward accelerate</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">LB / RB</span>
+                                                                <span class="is-gamepad-button is-playstation key">L1 / R1</span>
+                                                            </td>
+                                                            <td>Hydraulics</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Joystick Left</span></td>
+                                                            <td>Turn wheels</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Joystick Left (press)</span></td>
+                                                            <td>Honk</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Joystick Right</span></td>
+                                                            <td>Move camera</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Joystick Right (press)</span></td>
+                                                            <td>Zoom in/out</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Select</span></td>
+                                                            <td>Reset</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Start</span></td>
+                                                            <td>Pause</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="js-content content achievements-content">
+                            <div class="content-inner">
+                                <div class="title">Achievements</div>
+                                <div class="js-global-progress global-progress">
+                                    <span class="ratio"><span class="js-current current"></span> / <span class="js-total total"></span></span>
+                                    <span class="js-time time">2h 30min 15s</span>
+                                </div>
+                                <div class="rewards-container">
+                                    <div class="title">Rewards</div>
+                                    <div class="rewards">
+                                        <button class="js-reward reward has-tooltip" data-name="red" data-default>
+                                            <div class="js-tooltip tooltip">Unlock at <strong></strong></div>
+                                            <img class="picture" src="ui/achievements/rewards/red.webp" loading="lazy">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="orange">
+                                            <div class="js-tooltip tooltip">Unlock at <strong></strong></div>
+                                            <img class="picture" src="ui/achievements/rewards/orange.webp" loading="lazy">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="white">
+                                            <div class="js-tooltip tooltip">Unlock at <strong></strong></div>
+                                            <img class="picture" src="ui/achievements/rewards/white.webp" loading="lazy">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="black">
+                                            <div class="js-tooltip tooltip">Unlock at <strong></strong></div>
+                                            <img class="picture" src="ui/achievements/rewards/black.webp" loading="lazy">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="flames">
+                                            <div class="js-tooltip tooltip">Unlock at <strong></strong></div>
+                                            <img class="picture" src="ui/achievements/rewards/flames.webp" loading="lazy">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="abyssal">
+                                            <div class="js-tooltip tooltip">Unlock at <strong></strong></div>
+                                            <img class="picture" src="ui/achievements/rewards/abyssal.webp" loading="lazy">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy">
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="js-items items"></div>
+
+                                <div class="horizontal-group">
+                                
+                                    <button class="js-button-reset button button-reset">
+                                        Reset achievements
+                                    </button>
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="js-content content circuit-content">
+                            <div class="content-inner">
+                                <div class="title">Circuit</div>
+                                
+                                <p class="offline-element text text-danger">
+                                    <img src="ui/warning.svg" loading="lazy" alt="" class="icon"> Server currently offline. Scores can't be saved.
+                                </p>
+
+                                <div class="js-leaderboard-container leaderboard-container has-no-score">
+                                    <div class="no-score">No score yet today</div>
+                                    <table class="js-leaderboard leaderboard online-element">
+                                        <tbody>
+                                        </tbody>
+                                    
+                                    </table>
+
+                                    <p class="online-element reset">
+                                        Resets in <span class="js-reset-time reset-time"></span>
+                                    </p>
+
+                                </div>
+
+                                <div class="js-racing-buttons racing-buttons horizontal-group">
+                                
+                                    <button class="js-button-restart button">
+                                        <svg class="icon icon-restart" width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M17 5L10 10V6C5.58172 6 2 9.58172 2 14C2 18.4183 5.58172 22 10 22C14.4183 22 18 18.4183 18 14H20C20 19.5228 15.5228 24 10 24C4.47715 24 0 19.5228 0 14C0 8.47715 4.47715 4 10 4V0L17 5Z" fill="#ffffff"/>
+                                        </svg>
+                                        Restart
+                                    </button>
+                                
+                                    <button class="js-button-end button">
+                                        <svg class="icon icon-flag" class="none" width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M0.551758 1.7258C6.55166 -2.27398 11.0001 3.40978 19 1.40953L23 13.4096C15.5952 15.2611 11.6175 10.2589 6.30859 12.6762L8.44824 19.0941L6.55176 19.7269L0.551758 1.7258ZM5.26562 2.00328C4.68209 2.01685 4.07959 2.11674 3.42871 2.37242L6.16309 10.5746C7.17704 10.2014 8.1765 10.0274 9.17188 10.0043C10.8337 9.96566 12.395 10.3531 13.7764 10.7299C15.9783 11.3304 17.9741 11.9562 20.3564 11.806L17.6533 3.69664C13.9491 4.17921 11.0237 3.21654 8.72363 2.58922C7.3553 2.21603 6.29108 1.97952 5.26562 2.00328Z" fill="#ffffff"/>
+                                        </svg>
+                                        End
+                                    </button>
+                                
+                                    <button class="js-button-controls button">
+                                        <svg class="icon icon-controller" width="34" height="22" viewBox="0 0 34 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M24.9901 0C27.2187 0 29.1912 1.98468 30.0877 3.96582C30.9844 5.94795 33.3919 15.0915 33.9373 17.4551C34.4824 19.8185 30.7556 22.1815 26.5741 22.1816C24.3923 19.6363 22.2847 16.7432 19.8465 15H14.2235C11.7707 16.7432 9.6507 19.6363 7.4559 22.1816C3.24927 22.1816 -0.494655 19.8185 0.053558 17.4551C0.602246 15.0917 3.02451 5.94816 3.9266 3.96582C4.82847 1.98469 6.81257 0.000114396 9.05453 0H24.9901ZM8.85532 2.01074C8.38039 2.06286 7.8363 2.30078 7.27133 2.77344C6.62835 3.31144 6.08313 4.05636 5.74692 4.79492C5.3762 5.61 4.5895 8.20768 3.78403 11.1035C3.19639 13.2162 2.63705 15.345 2.28207 16.7588L2.0018 17.9072C1.9553 18.1081 1.96994 18.5603 2.69711 19.124C3.29365 19.5864 5.2646 20.0018 6.56332 20.1357C6.88401 19.7496 7.20912 19.3522 7.54086 18.9434C8.08227 18.2761 8.64694 17.5798 9.22153 16.9062C10.36 15.5716 11.6783 14.3885 13.1112 13.3701L13.6307 13H20.534L21.0555 13.373C22.4808 14.3921 23.7002 15.5757 24.8319 16.9102C25.4031 17.5837 25.9636 18.2811 26.5018 18.9482C26.83 19.3551 27.1523 19.7504 27.4696 20.1348C28.7512 20 30.7095 19.5872 31.2987 19.1279C32.0175 18.5673 32.0359 18.1133 31.9881 17.9053L31.7098 16.7559C31.3569 15.3419 30.8007 13.2132 30.2166 11.1006C29.4159 8.20421 28.6341 5.60492 28.2655 4.79004C27.9309 4.05089 27.3888 3.30754 26.7508 2.77051C26.1096 2.23085 25.4989 2 24.9901 2H9.05453L8.85532 2.01074ZM12.0096 7H14.0096V9H12.0096V11H10.0096V9H8.00961V7H10.0096V5H12.0096V7ZM24.0096 11H22.0096V9H24.0096V11ZM22.0096 9H20.0096V7H22.0096V9ZM26.0096 9H24.0096V7H26.0096V9ZM24.0096 7H22.0096V5H24.0096V7Z" fill="#ffffff"/>
+                                        </svg>
+                                        Controls
+                                    </button>
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="js-content content behindTheScene-content">
+                            <div class="content-inner">
+                                <div class="title">Behind the scene</div>
+                                <p class="text">
+                                    Thanks for visiting!
+                                    <br />This world is not built from scratch: it runs on the open-source engine and world of <strong>Bruno Simon</strong>'s portfolio, with my own content in it.
+                                </p>
+
+                                <h2 class="title">Credits</h2>
+                                <p class="text">
+                                    Engine, world and 3D models: <a href="https://github.com/brunosimon/folio-2025" target="_blank" rel="noreferrer">folio-2025</a> by Bruno Simon, under <a href="https://choosealicense.com/licenses/mit/" target="_blank" rel="noreferrer">MIT license</a>. Go see the original at <a href="https://bruno-simon.com" target="_blank" rel="noreferrer">bruno-simon.com</a>.
+                                </p>
+                                <p class="text">
+                                    Campus streets, buildings and mountains, hero skeletons and animations: KayKit City Builder Bits, Space Base Bits, Medieval Hexagon, Adventurers and Character Animations by <a href="https://kaylousberg.com" target="_blank" rel="noreferrer">Kay Lousberg</a>, under <a href="https://choosealicense.com/licenses/cc0-1.0/" target="_blank" rel="noreferrer">CC0 license</a>.
+                                </p>
+                                <p class="text">
+                                    Music by Kounine (<a href="https://linktr.ee/Kounine" target="_blank" rel="noreferrer">Linktree</a>), under <a href="https://choosealicense.com/licenses/cc0-1.0/" target="_blank" rel="noreferrer">CC0 license</a>.
+                                    City interface and impact sounds: Interface Sounds and Sci-fi Sounds by <a href="https://kenney.nl" target="_blank" rel="noreferrer">Kenney</a>, under <a href="https://choosealicense.com/licenses/cc0-1.0/" target="_blank" rel="noreferrer">CC0 license</a>.
+                                </p>
+
+                                <h2 class="title">Stack</h2>
+                                <ul class="text">
+                                    <li>Rendering ⇒ <a href="https://threejs.org" target="_blank" rel="noreferrer">Three.js</a> (WebGPU with a WebGL fallback, TSL shaders)</li>
+                                    <li>Physics ⇒ <a href="https://rapier.rs" target="_blank" rel="noreferrer">Rapier</a></li>
+                                    <li>Audio ⇒ <a href="https://howlerjs.com" target="_blank" rel="noreferrer">Howler.js</a></li>
+                                    <li>Fonts ⇒ <a href="https://fonts.google.com/specimen/Amatic+SC" target="_blank" rel="noreferrer">Amatic SC</a> & <a href="https://fonts.google.com/specimen/Nunito" target="_blank" rel="noreferrer">Nunito</a></li>
+                                </ul>
+
+                                <h2 class="title">My code</h2>
+                                <p class="text">
+                                    My own work is on <a href="https://github.com/Nivek-Hyn" target="_blank" rel="noreferrer">GitHub</a>.
+                                </p>
+
+                                <p class="text text-faded text-align-right">
+                                    — Kevin
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="js-modals modals">
+
+            <div class="js-modal modal codex" data-name="codex">
+                <div class="js-codex kd-codex">
+                    <button class="js-close kd-close" type="button" aria-label="Close">&#x2715;</button>
+                    <div class="js-codex-body"></div>
+                </div>
+            </div>
+
+            <div class="js-modal modal place" data-name="place"></div>
+
+            <div class="js-modal modal circuit-end" data-name="circuit-end">
+                <div class="container">
+                    <div class="content">
+                        <button class="js-close close">
+                            <img class="icon is-default" src="ui/close.svg" loading="lazy">
+                            <span class="icon is-xbox">A</span>
+                        </button>
+
+                        <div class="your-time">
+                            Your time
+                            <br /><span class="js-time value">00:00:000</span>
+                        </div>
+
+                        <p class="offline-element text text-danger">
+                            <img src="ui/warning.svg" loading="lazy" alt="" class="icon"> Server currently offline. Scores can't be saved.
+                        </p>
+
+                        <p class="not-top-10 text">
+                            Sorry, you didn't make it to the top 10.
+                        </p>
+
+                        <div class="horizontal-group">
+                        
+                            <form class="js-input-group input-group is-name-tag online-element" action="#">
+                                <div class="js-input-flag input-flag">
+                                    <div class="js-flag-button flag-button">
+                                        <img class="js-flag flag" src="ui/flags/fr.webp" loading="lazy">
+                                        <svg class="none" width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M0.551758 1.7258C6.55166 -2.27398 11.0001 3.40978 19 1.40953L23 13.4096C15.5952 15.2611 11.6175 10.2589 6.30859 12.6762L8.44824 19.0941L6.55176 19.7269L0.551758 1.7258ZM5.26562 2.00328C4.68209 2.01685 4.07959 2.11674 3.42871 2.37242L6.16309 10.5746C7.17704 10.2014 8.1765 10.0274 9.17188 10.0043C10.8337 9.96566 12.395 10.3531 13.7764 10.7299C15.9783 11.3304 17.9741 11.9562 20.3564 11.806L17.6533 3.69664C13.9491 4.17921 11.0237 3.21654 8.72363 2.58922C7.3553 2.21603 6.29108 1.97952 5.26562 2.00328Z" fill="white"/>
+                                        </svg>
+                                    </div>
+
+                                    <div class="js-flag-select flag-select">
+                                        <div class="js-flag-close close-mini">
+                                            <img src="ui/close-mini.svg" loading="lazy">
+                                        </div>
+                                        <div class="js-flag-remove remove">
+                                            <img src="ui/remove.svg" loading="lazy">
+                                        </div>
+                                        <input type="text" class="js-flag-search search" placeholder="Search…">
+                                        <div class="js-no-result no-result">
+                                            No result
+                                        </div>
+                                        <div class="choices">
+                                            <div class="js-scroller scroller">
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input class="js-input js-main-focus input-text" type="text" placeholder="---" maxlength="3" />
+                                <button class="submit has-text">
+                                    Submit
+                                </button>
+                            </form>
+
+                            <div class="or">
+                                or
+                            </div>
+
+                            <button class="js-button-restart button">
+                                <svg class="icon icon-restart" width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17 5L10 10V6C5.58172 6 2 9.58172 2 14C2 18.4183 5.58172 22 10 22C14.4183 22 18 18.4183 18 14H20C20 19.5228 15.5228 24 10 24C4.47715 24 0 19.5228 0 14C0 8.47715 4.47715 4 10 4V0L17 5Z" fill="#ffffff"/>
+                                </svg>
+                                Restart
+                            </button>
+
+                        </div>
+                    
+                    </div>
+                </div>
+            </div>
+
+            <div class="js-modal modal map" data-name="map">
+
+                <button class="js-close close">
+                    <div class="button-inner">
+                        <div class="icon-container">
+                            <img class="icon is-default" src="ui/close.svg" loading="lazy">
+                            <span class="icon is-xbox">A</span>
+                        </div>
+                    </div>
+                </button>
+
+                <div class="js-map-container map-container">
+                    <img class="js-texture texture" loading="lazy">
+                    <div class="js-player player"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="js-notifications notifications">
+            <div class="js-items items"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // Going back with the history keeps the grimoire where the visitor left it
+        document.addEventListener('click', (event) =>
+        {
+            const link = event.target.closest('.js-back-to-book')
+            if(link && document.referrer && new URL(document.referrer).origin === location.origin)
+            {
+                event.preventDefault()
+                history.back()
+            }
+        })
+
+        // The physics engine (Rapier) is WebAssembly: say so instead of showing a frozen page where it is blocked
+        try
+        {
+            new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]))
+        }
+        catch(error)
+        {
+            document.body.insertAdjacentHTML('beforeend', '<div style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#1c143a;color:#fff;font:18px Nunito,sans-serif;text-align:center;padding:24px">This world needs WebAssembly, which this page is not allowed to run.<br><a href="./" style="color:#c9b6ff">Back to the grimoire</a></div>')
+        }
+    </script>
+  <script>for(const link of [{"rel":"modulepreload","href":"./assets/rapier-BCmPsO3o.js"},{"rel":"preload","as":"fetch","href":"./assets/rapier_wasm3d_bg-0Vyjx73g.wasm"},{"rel":"preload","as":"fetch","href":"./kingdom/heroes/animations.glb?cb=1"},{"rel":"preload","as":"fetch","href":"./kingdom/heroes/animations-melee.glb?cb=1"}]) document.head.append(Object.assign(document.createElement('link'), link, { crossOrigin: 'anonymous' }))</script>
+</body>
+</html>
